@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#001F3F">
+    <meta name="description" content="نظام المجد الذهبية للحضور والانصراف الذكي - تطبيق احترافي صناعي">
+    <title>نظام المجد الذهبية للحضور والانصراف الذكي</title>
+    
+    <!-- خط Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبات QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFF8DC;
+            --gold-dark: #DAA520;
+            --dark-blue: #001F3F;
+            --dark-blue-light: #003366;
+            --danger: #dc3545;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --light-gray: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        html, body {
+            height: 100%;
+            height: 100dvh;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-blue-light) 50%, #000 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* شاشة الترحيب التلقائية */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            cursor: pointer;
+        }
+        
+        .welcome-screen.hide {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            animation: fadeInUp 1s ease;
+            padding: 20px;
+            max-width: 90vw;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px var(--gold); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px var(--gold); }
+        }
+        
+        .welcome-logo {
+            width: clamp(120px, 30vw, 180px);
+            height: clamp(120px, 30vw, 180px);
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            object-fit: cover;
+            animation: pulse 2s infinite;
+            margin-bottom: 30px;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+        
+        .welcome-title {
+            color: var(--gold);
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            line-height: 1.4;
+        }
+        
+        .welcome-subtitle {
+            color: var(--white);
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .welcome-message {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .welcome-message p {
+            color: var(--white);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .feature-badge {
+            background: var(--gold);
+            color: var(--dark-blue);
+            padding: 10px 20px;
+            border-radius:
